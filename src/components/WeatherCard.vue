@@ -34,7 +34,7 @@ const isCelsius = ref(true)
     <div class="current">
       <img :src="place.current.condition.icon" alt="icon" width="200" />
       <h1 class="temp">
-        {{ isCelsius ? place.current.temp_c : place.current.temp_f }}°{{ isCelsius ? 'C' : 'F' }}
+        {{ isCelsius ? place.current.temp_c : place.current.temp_f }} °{{ isCelsius ? 'C' : 'F' }}
       </h1>
       <p class="condition">{{ place.current.condition.text }}</p>
     </div>
@@ -46,7 +46,7 @@ const isCelsius = ref(true)
 
     <hr />
 
-    <!-- forecast -->
+    <!-- forecast to show weather for the next 3 days-->
     <div v-for="(day, index) in place.forecast.forecastday" :key="index">
       <WeatherForecastDay :day="day" :is-celsius="isCelsius" />
     </div>

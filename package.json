@@ -10,8 +10,11 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "chart.js": "^2.9.4",
+    "firebase": "^13.4.0",
     "pinia": "^4.0.3",
-    "vue": "^3.5.42"
+    "vue": "^3.5.42",
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",
