@@ -12,7 +12,9 @@ defineProps({
     <table>
       <tr>
         <!-- day of the week -->
-        <td>{{ new Date(day.date).toLocaleDateString('en-US', { weekday: 'long' }) }}</td>
+        <td>
+          {{ new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' }) }}
+        </td>
 
         <!-- icon -->
         <td>
@@ -29,10 +31,10 @@ defineProps({
         <td>{{ day.day.condition.text }}</td>
 
         <!-- chance of rain -->
-        <td>{{ day.day.dailyChanceOfRain }}%</td>
+        <td>{{ day.day.daily_chance_of_rain }}%</td>
 
         <!-- chance of snow -->
-        <td>{{ day.day.dailyChanceOfSnow }}%</td>
+        <td>{{ day.day.daily_chance_of_snow }}%</td>
       </tr>
     </table>
   </div>
