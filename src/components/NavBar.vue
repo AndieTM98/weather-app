@@ -15,7 +15,7 @@ const handleLogout = async () => {
 </script>
 
 <template>
-  <nav>
+  <nav class="navbar">
     <router-link to="/">What's The Weather?</router-link>
 
     <!-- Home has its own big search box, so only show this one on other pages -->
@@ -23,7 +23,8 @@ const handleLogout = async () => {
 
     <template v-if="auth.isLoggedIn">
       <FavoritesDropdown />
-      <span>{{ auth.user.username }}</span>
+      <!-- Display username with greeting and logout button for logged-in users -->
+      <span>Hello, {{ auth.user.username }}!</span>
       <button type="button" @click="handleLogout">Log out</button>
     </template>
     <template v-else>

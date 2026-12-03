@@ -8,3 +8,7 @@ import NavBar from './components/NavBar.vue'
     <router-view />
   </main>
 </template>
+
+<style>
+@import './assets/main.css';
+</style>

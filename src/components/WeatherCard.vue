@@ -23,7 +23,6 @@ const favoriteLabel = computed(() => {
 
 <template>
   <div class="weather-card">
-    <!-- TODO:Update background to night if nighttime based on localtime -->
     <!-- Location & time -->
     <div class="card-header">
       <div class="header-item">
@@ -40,10 +39,11 @@ const favoriteLabel = computed(() => {
         <!-- Favorite heart button -->
         <button
           type="button"
-          :aria-label="favoriteLabel.value"
+          class="btn"
+          :aria-label="favoriteLabel"
           @click="favorites.toggleFavorite(props.place.location)"
         >
-          {{ isFav.value ? '♥' : '♡' }}
+          {{ isFav ? '♥' : '♡' }}
         </button>
       </div>
     </div>
@@ -52,38 +52,150 @@ const favoriteLabel = computed(() => {
     <div class="current">
       <img :src="place.current.condition.icon" alt="icon" width="200" />
       <h1 class="temp">
-        {{ isCelsius.value ? place.current.temp_c : place.current.temp_f }} °{{
-          isCelsius.value ? 'C' : 'F'
-        }}
+        {{ isCelsius ? place.current.temp_c : place.current.temp_f }} °{{ isCelsius ? 'C' : 'F' }}
       </h1>
       <p class="condition">{{ place.current.condition.text }}</p>
     </div>
 
     <!-- Toggle between C and F -->
-    <button @click="isCelsius.value = !isCelsius.value">
-      Convert to {{ isCelsius.value ? 'Fahrenheit' : 'Celsius' }}
+    <button class="btn" @click="isCelsius = !isCelsius">
+      Convert to {{ isCelsius ? 'Fahrenheit' : 'Celsius' }}
     </button>
+
+    <!-- TODO: Display chart.js chart for the day's weather data, including temperature and precipitation chances -->
 
     <hr />
 
-    <!-- forecast to show weather for the next 3 days-->
-    <div v-for="(day, index) in place.forecast.forecastday" :key="index">
-      <WeatherForecastDay :day="day" :is-celsius="isCelsius" />
-    </div>
+    <!-- 3-day forecast table -->
+    <table class="forecast-table">
+      <caption>
+        3-Day Forecast
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col"><span class="sr-only">Icon</span></th>
+          <th scope="col">Condition</th>
+          <th scope="col">High (°{{ isCelsius ? 'C' : 'F' }})</th>
+          <th scope="col">Low (°{{ isCelsius ? 'C' : 'F' }})</th>
+          <th scope="col">Rain</th>
+          <th scope="col">Snow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <WeatherForecastDay
+          v-for="day in place.forecast.forecastday"
+          :key="day.date"
+          :day="day"
+          :is-celsius="isCelsius"
+        />
+      </tbody>
+    </table>
 
     <!-- info -->
-    <div v-show="showDetail.value">
-      <WeatherInfo :place="place" @close="showDetail.value = false" />
+    <div v-show="showDetail">
+      <WeatherInfo :place="place" :is-celsius="isCelsius" @close="showDetail = false" />
     </div>
 
     <!-- forecast btn -->
-    <div class="card-footer">
-      <button @click="showDetail.value = true">More <i></i></button>
-    </div>
-
-    <!-- 3-Day Forecast as a button for optional viewing -->
-    <div class="three-day-forecast">
-      <h2>3-Day Forecast</h2>
+    <div v-if="!showDetail" class="card-footer">
+      <button class="btn" @click="showDetail = true">More <i></i></button>
     </div>
   </div>
 </template>
+
+<style>
+.weather-card {
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+/* Convert button styling */
+.btn {
+  background-color: #4a8cf0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  /* center the button */
+  display: block;
+  margin: 0 auto;
+}
+
+.btn:hover {
+  background-color: #357ae8;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.header-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.temp {
+  font-size: 2em;
+  margin: 10px 0;
+}
+.condition {
+  font-size: 1.2em;
+  color: #555;
+}
+.card-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.forecast-table {
+  border-collapse: collapse;
+  margin: 16px auto;
+}
+
+.forecast-table caption {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.forecast-table th,
+.forecast-table td {
+  padding: 8px 14px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.forecast-table thead th {
+  background-color: #4a8cf0;
+  color: white;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* TO DO: */
+/* Change background depending on time and condition */
+/* options: night and clear, night and cloudy, day and clear, day and cloudy */
+/* Cloudy used for rain and snow. Default is day and clear */
+</style>

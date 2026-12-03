@@ -69,3 +69,43 @@ const submit = async () => {
     </p>
   </div>
 </template>
+
+<style>
+.auth-form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+.auth-form h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.auth-form input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.auth-form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #4a8cf0;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+}
+.auth-form button:disabled {
+  background-color: #a0c4f0;
+  cursor: not-allowed;
+}
+.auth-form p {
+  text-align: center;
+}
+</style>

@@ -37,7 +37,7 @@ const openFavorite = (fav) => {
   </div>
 </template>
 
-<style scoped>
+<style>
 .favorites {
   position: relative;
 }

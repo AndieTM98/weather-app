@@ -6,36 +6,26 @@ defineProps({
 </script>
 
 <template>
-  <div>
-    <table>
-      <tbody>
-        <tr>
-          <!-- day of the week -->
-          <td>
-            {{ new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' }) }}
-          </td>
+  <tr>
+    <!-- day of the week -->
+    <td>{{ new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' }) }}</td>
 
-          <!-- icon -->
-          <td>
-            <img :src="day.day.condition.icon" :alt="day.day.condition.text" width="30" />
-          </td>
+    <!-- icon -->
+    <td>
+      <img :src="day.day.condition.icon" :alt="day.day.condition.text" width="30" />
+    </td>
 
-          <!-- high/low temp -->
-          <td>
-            {{ isCelsius ? day.day.maxtemp_c : day.day.maxtemp_f }} /
-            {{ isCelsius ? day.day.mintemp_c : day.day.mintemp_f }}
-          </td>
+    <!-- condition -->
+    <td>{{ day.day.condition.text }}</td>
 
-          <!-- condition -->
-          <td>{{ day.day.condition.text }}</td>
+    <!-- high/low temp -->
+    <td>{{ isCelsius ? day.day.maxtemp_c : day.day.maxtemp_f }}°</td>
+    <td>{{ isCelsius ? day.day.mintemp_c : day.day.mintemp_f }}°</td>
 
-          <!-- chance of rain -->
-          <td>{{ day.day.daily_chance_of_rain }}%</td>
+    <!-- chance of rain -->
+    <td>{{ day.day.daily_chance_of_rain }}%</td>
 
-          <!-- chance of snow -->
-          <td>{{ day.day.daily_chance_of_snow }}%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <!-- chance of snow -->
+    <td>{{ day.day.daily_chance_of_snow }}%</td>
+  </tr>
 </template>
