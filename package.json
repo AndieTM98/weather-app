@@ -11,10 +11,11 @@
     "deploy": "vite build && gh-pages -d dist"
   },
   "dependencies": {
-    "chart.js": "^2.9.4",
+    "chart.js": "^4.6.2",
     "firebase": "^13.4.0",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",
+    "vue-chartjs": "^5.3.7",
     "vue-router": "^5.6.1"
   },
   "devDependencies": {

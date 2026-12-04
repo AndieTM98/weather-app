@@ -4,6 +4,7 @@ import { useAuthStore } from '../stores/auth'
 import { useFavoriteStore } from '../stores/favorites'
 import WeatherForecastDay from './WeatherForecastDay.vue'
 import WeatherInfo from './WeatherInfo.vue'
+import DayChart from './DayChart.vue'
 
 const props = defineProps({
   place: Object,
@@ -62,7 +63,8 @@ const favoriteLabel = computed(() => {
       Convert to {{ isCelsius ? 'Fahrenheit' : 'Celsius' }}
     </button>
 
-    <!-- TODO: Display chart.js chart for the day's weather data, including temperature and precipitation chances -->
+    <!-- Display chart.js chart for the day's weather data, including temperature and precipitation chances -->
+    <DayChart :place="place" :is-celsius="isCelsius" />
 
     <hr />
 
@@ -106,11 +108,12 @@ const favoriteLabel = computed(() => {
 
 <style>
 .weather-card {
-  background-color: #f0f0f0;
   border-radius: 10px;
   padding: 20px;
   margin: 20px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* Reduce opacity to make the background slightly transparent */
+  background-color: rgba(240, 240, 240, 0.5);
 }
 /* Convert button styling */
 .btn {

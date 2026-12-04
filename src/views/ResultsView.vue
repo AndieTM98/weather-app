@@ -19,8 +19,8 @@ watch(
 
 <template>
   <div>
-    <p v-if="store.loading">Loading weather…</p>
-    <p v-else-if="store.error">{{ store.error }}</p>
+    <p class="status-message" v-if="store.loading">Loading weather…</p>
+    <p class="status-message" v-else-if="store.error">{{ store.error }}</p>
     <WeatherCard v-else-if="store.weather" :place="store.weather" />
   </div>
 </template>

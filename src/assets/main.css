@@ -67,6 +67,33 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Page background. The image itself is set in App.vue from the weather. */
+.app {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* "Loading..." and error messages sit straight on the photo, so give them a dark backing */
+.status-message {
+  margin: 20px;
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: white;
+  border-radius: 8px;
+}
+
+/* Image citations:
+   Weather icons: https://www.weatherapi.com/ 
+   bluesky.jpg by By Inés Abreu on Pexels
+   cloudsky.jpg by Riyaz Uddin on Pexels
+   nightsky.jpg by TeeFarm on Pixabay
+   cloudynight.jpg by Ahmad Pishnamazi on Unsplash
+
+*/
+
 /* Responsive styling */
 @media (max-width: 768px) {
   .navbar {
@@ -80,8 +107,19 @@ a:hover {
   }
 }
 
-/* For mobile devices */
+/* Phones: tighter card and table so nothing scrolls sideways */
 @media (max-width: 480px) {
+  .weather-card {
+    margin: 10px 0;
+    padding: 12px;
+  }
+
+  .forecast-table th,
+  .forecast-table td {
+    padding: 6px 4px;
+    font-size: 0.85em;
+  }
+
   .navbar {
     padding: 5px;
   }

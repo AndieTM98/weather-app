@@ -10,7 +10,6 @@ export const useWeatherStore = defineStore('weather', () => {
   async function fetchWeather(location) {
     loading.value = true
     error.value = ''
-    weather.value = null
     try {
       weather.value = await getForecast(location)
     } catch (err) {
