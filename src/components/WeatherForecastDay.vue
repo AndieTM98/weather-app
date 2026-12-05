@@ -8,7 +8,9 @@ defineProps({
 <template>
   <tr>
     <!-- day of the week -->
-    <td>{{ new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' }) }}</td>
+    <th scope="row">
+      {{ new Date(day.date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' }) }}
+    </th>
 
     <!-- icon -->
     <td>

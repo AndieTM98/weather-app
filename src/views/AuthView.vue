@@ -44,14 +44,18 @@ const submit = async () => {
     <h1>{{ isSignup ? 'Sign up' : 'Log in' }}</h1>
 
     <form @submit.prevent="submit">
+      <label for="username">Username</label>
       <input
+        id="username"
         v-model="username"
         type="text"
         placeholder="Username"
         autocomplete="username"
         required
       />
+      <label for="password">Password</label>
       <input
+        id="password"
         v-model="password"
         type="password"
         placeholder="Password"
@@ -79,9 +83,23 @@ const submit = async () => {
   border-radius: 10px;
   background-color: #f9f9f9;
 }
+
+.auth-form a {
+  color: #1f5fbf;
+  text-decoration: underline;
+}
+
+.auth-form a:hover {
+  color: #174a99;
+}
+
 .auth-form h1 {
   text-align: center;
   margin-bottom: 20px;
+}
+.auth-form label {
+  display: block;
+  margin-bottom: 4px;
 }
 .auth-form input {
   display: block;
@@ -94,12 +112,15 @@ const submit = async () => {
 .auth-form button {
   width: 100%;
   padding: 10px;
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   font-size: 1em;
+}
+.auth-form button:hover:not(:disabled) {
+  background-color: #174a99;
 }
 .auth-form button:disabled {
   background-color: #a0c4f0;

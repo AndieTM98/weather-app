@@ -14,7 +14,7 @@ html {
 
 /* NavBar class */
 .navbar {
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   position: relative;
   z-index: 100;
   gap: 16px;
@@ -43,7 +43,7 @@ main {
 
 /* button styling */
 .btn {
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -54,7 +54,7 @@ main {
 }
 
 .btn:hover {
-  background-color: #357ae8;
+  background-color: #174a99;
 }
 
 /* Link styling */
@@ -126,5 +126,18 @@ a:hover {
 
   main {
     padding: 0 10px;
+  }
+}
+
+@media (max-width: 320px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 5px;
   }
 }

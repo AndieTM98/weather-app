@@ -1,16 +1,16 @@
 <script setup>
 import { reactive } from 'vue'
-
+// Emits the selected place data to the parent component
 const emit = defineEmits(['place-data'])
-
+// Reactive state for the search input and results
 const searchTerm = reactive({
   query: '',
   timeout: null,
   results: null,
 })
-
+// Handles the search input and fetches location suggestions
 const handleSearch = () => {
-  clearTimeout(searchTerm.timeout)
+  clearTimeout(searchTerm.timeout) // Clear any existing timeout before setting a new one
   searchTerm.timeout = setTimeout(async () => {
     if (searchTerm.query !== '') {
       const res = await fetch(
@@ -24,7 +24,7 @@ const handleSearch = () => {
     }
   }, 500)
 }
-
+// Fetches weather data for the selected place by ID
 const getWeather = async (id) => {
   const res = await fetch(
     `http://api.weatherapi.com/v1/forecast.json?key=593fa0daad474a65b81181212262311&q=id:${id}&days=1&aqi=no&alerts=no`,

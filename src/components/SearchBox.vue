@@ -1,9 +1,11 @@
 <script setup>
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { searchLocations } from '../services/weatherApi'
 
 const router = useRouter()
+const searchInput = ref(null)
+let searchVersion = 0
 
 const searchTerm = reactive({
   query: '',
@@ -13,18 +15,31 @@ const searchTerm = reactive({
 
 // Suggestions: runs 500ms after the user stops typing
 const handleSearch = () => {
+  const version = ++searchVersion
   clearTimeout(searchTerm.timeout)
   searchTerm.timeout = setTimeout(async () => {
     if (searchTerm.query.trim() !== '') {
-      searchTerm.results = await searchLocations(searchTerm.query.trim())
+      const results = await searchLocations(searchTerm.query.trim())
+      if (version === searchVersion) searchTerm.results = results
     } else {
       searchTerm.results = null
     }
   }, 500)
 }
 
+const closeSuggestions = (event) => {
+  const focusWasInSuggestions = event.currentTarget
+    .querySelector('.suggestions')
+    ?.contains(document.activeElement)
+  searchVersion++
+  clearTimeout(searchTerm.timeout)
+  searchTerm.results = null
+  if (focusWasInSuggestions) searchInput.value?.focus()
+}
+
 // Opens the results page for a location, then clears the box
 const goTo = (location) => {
+  searchVersion++
   clearTimeout(searchTerm.timeout)
   router.push({ name: 'results', params: { location } })
   searchTerm.query = ''
@@ -41,9 +56,10 @@ const submitSearch = () => {
 </script>
 
 <template>
-  <div class="search-box">
+  <div class="search-box" @keydown.esc="closeSuggestions">
     <form @submit.prevent="submitSearch">
       <input
+        ref="searchInput"
         type="text"
         placeholder="Enter a location"
         aria-label="Location"
@@ -54,10 +70,14 @@ const submitSearch = () => {
     </form>
 
     <!-- search suggestions -->
-    <div v-if="searchTerm.results && searchTerm.results.length === 0" class="suggestions">
+    <div
+      role="status"
+      v-if="searchTerm.results && searchTerm.results.length === 0"
+      class="suggestions"
+    >
       <p>No results found</p>
     </div>
-    <div v-if="searchTerm.results && searchTerm.results.length" class="suggestions">
+    <div role="status" v-if="searchTerm.results && searchTerm.results.length" class="suggestions">
       <div v-for="place in searchTerm.results" :key="place.id">
         <button type="button" @click="pickSuggestion(place)">
           {{ place.name }}, {{ place.region }}, {{ place.country }}
@@ -89,7 +109,7 @@ const submitSearch = () => {
 }
 
 .search-box button {
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -100,7 +120,7 @@ const submitSearch = () => {
 }
 
 .search-box button:hover {
-  background-color: #357ae8;
+  background-color: #174a99;
 }
 
 /* Compact version inside the navbar */
@@ -116,12 +136,13 @@ const submitSearch = () => {
 
 .navbar .search-box button {
   background-color: white;
-  color: #4a8cf0;
+  color: #1f5fbf;
   padding: 6px 14px;
 }
 
 .navbar .search-box button:hover {
   background-color: #e6efff;
+  color: #174a99;
 }
 
 .navbar .search-box .suggestions {
@@ -153,5 +174,6 @@ const submitSearch = () => {
 
 .navbar .search-box .suggestions button:hover {
   background-color: #e6efff;
+  color: #222;
 }
 </style>

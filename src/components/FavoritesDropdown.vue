@@ -6,6 +6,14 @@ import { useFavoriteStore } from '../stores/favorites'
 const router = useRouter()
 const store = useFavoriteStore()
 const open = ref(false)
+const toggle = ref(null)
+
+const closeFavorites = () => {
+  if (open.value) {
+    open.value = false
+    toggle.value?.focus()
+  }
+}
 
 // Opens the results page for a saved place
 const openFavorite = (fav) => {
@@ -15,8 +23,10 @@ const openFavorite = (fav) => {
 </script>
 
 <template>
-  <div class="favorites">
-    <button type="button" :aria-expanded="open" @click="open = !open">Favorites ▾</button>
+  <div class="favorites" @keydown.esc="closeFavorites">
+    <button ref="toggle" type="button" :aria-expanded="open" @click="open = !open">
+      Favorites ▾
+    </button>
 
     <div v-if="open" class="favorites-panel">
       <p v-if="store.error" role="alert">{{ store.error }}</p>

@@ -27,11 +27,11 @@ const favoriteLabel = computed(() => {
     <!-- Location & time -->
     <div class="card-header">
       <div class="header-item">
-        <i class="fa-solid fa-location-dot"></i>
+        <i></i>
         <h1>{{ place.location.name }}</h1>
       </div>
       <div class="header-item">
-        <i class="fa-solid fa-clock"></i>
+        <i></i>
         <h1>
           {{ new Date(place.location.localtime).getHours() }}:{{
             new Date(place.location.localtime).getMinutes().toString().padStart(2, '0')
@@ -51,7 +51,7 @@ const favoriteLabel = computed(() => {
     <p v-if="favorites.error" role="alert">{{ favorites.error }}</p>
     <!-- current weather -->
     <div class="current">
-      <img :src="place.current.condition.icon" alt="icon" width="200" />
+      <img :src="place.current.condition.icon" alt="" width="200" />
       <h1 class="temp">
         {{ isCelsius ? place.current.temp_c : place.current.temp_f }} °{{ isCelsius ? 'C' : 'F' }}
       </h1>
@@ -117,7 +117,7 @@ const favoriteLabel = computed(() => {
 }
 /* Convert button styling */
 .btn {
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -131,7 +131,7 @@ const favoriteLabel = computed(() => {
 }
 
 .btn:hover {
-  background-color: #357ae8;
+  background-color: #174a99;
 }
 
 .card-header {
@@ -184,7 +184,7 @@ const favoriteLabel = computed(() => {
 }
 
 .forecast-table thead th {
-  background-color: #4a8cf0;
+  background-color: #1f5fbf;
   color: white;
 }
 
